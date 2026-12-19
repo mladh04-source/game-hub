@@ -1,5 +1,6 @@
 import { Grid, GridItem, Show } from "@chakra-ui/react";
 import NavBar from "./components/NavBar";
+import ColorModeSwitch from "./components/colorModeSwitch";
 
 function App() {
   return (
@@ -9,11 +10,11 @@ function App() {
       <GridItem area="nav">
         <NavBar />
       </GridItem>
-      <GridItem area="aside" bg="green" hideBelow="lg">
+      <GridItem area="aside" hideBelow="lg">
         Sidebar
       </GridItem>
 
-      <GridItem area="main" bg="red">
+      <GridItem area="main">
         Main Content
       </GridItem>
     </Grid>

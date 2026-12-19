@@ -1,0 +1,36 @@
+import { useState, useEffect } from "react";
+import apiClient from "../services/api-client";
+
+
+interface fetchGamesResponse {
+  count: number;
+  results: Game[];
+}
+
+interface Game {
+  id: number;
+  name: string;
+}
+
+const useGames = () => {
+   const [games, setGames] = useState<Game[]>([]);
+   const [error, setError] = useState("");
+ 
+   useEffect(() => {
+    const controller = new AbortController();
+
+     apiClient
+       .get<fetchGamesResponse>("/games", { signal: controller.signal })
+       .then((response) => {
+         setGames(response.data.results);
+       })
+       .catch((error) => {{ if (error instanceof Error) return;
+        setError(error.message);}
+
+    return () => controller.abort();     
+       });
+   }, []);
+   return { games, error };
+}
+
+export default useGames;

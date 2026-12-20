@@ -10,7 +10,7 @@ interface Props {
 
 const GameCard = ({ game }: Props) => {
   return (
-    <Card.Root width="300px" border="10px" overflow="hidden" borderRadius="10px">
+    <Card.Root>
       <Image src={getCroppedImageUrl(game.background_image)} alt={game.name} />
       <Card.Body>
         <Heading fontSize="xl">{game.name}</Heading>

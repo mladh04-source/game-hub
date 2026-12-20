@@ -7,7 +7,8 @@ import {
   FaAndroid,
 } from "react-icons/fa";
 import { MdPhoneIphone } from "react-icons/md";
-import { BsGlobe, BsNintendoSwitch } from "react-icons/bs";
+import { SiNintendo } from "react-icons/si";
+import { BsGlobe} from "react-icons/bs";
 import { Platform } from "../hooks/useGames";
 import { HStack, Icon, Text } from "@chakra-ui/react";
 import { IconType } from "react-icons";
@@ -26,7 +27,7 @@ const PlatformIconList = ({ platforms }: Props) => {
     mac: FaApple,
     linux: FaLinux,
     web: BsGlobe,
-    nintendo: BsNintendoSwitch,
+    nintendo: SiNintendo,
   };
   return (
     <>

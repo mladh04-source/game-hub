@@ -1,15 +1,25 @@
-import React from 'react'
-import useGenres from '../hooks/useGenres'
+import { HStack, Image, List, Text } from "@chakra-ui/react";
+import useGenres from "../hooks/useGenres";
+import getCrappedImageURL from "../services/image-url";
 
 const GenreList = () => {
-    const {data: genres} = useGenres();
+  const { data: genres } = useGenres();
   return (
-    <ul>
+    <List.Root>
       {genres.map((genre) => (
-        <li key={genre.id}>{genre.name}</li>
+        <List.Item key={genre.id} paddingY="5px">
+          <HStack>
+            <Image
+              boxSize="32px"
+              borderRadius={8}
+              src={getCrappedImageURL(genre.image_background)}
+            />
+            <Text fontSize="md">{genre.name}</Text>
+          </HStack>
+        </List.Item>
       ))}
-    </ul>
-  )
-}
+    </List.Root>
+  );
+};
 
 export default GenreList;

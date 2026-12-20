@@ -1,11 +1,5 @@
-import { useState, useEffect } from "react";
-import apiClient from "../services/api-client";
+import useData from "./useData";
 
-
-interface fetchGamesResponse {
-  count: number;
-  results: Game[];
-}
 
 export interface Platform {
     id: number; 
@@ -21,29 +15,6 @@ export interface Game {
   metacritic: number;
 }
 
-const useGames = () => {
-   const [games, setGames] = useState<Game[]>([]);
-   const [error, setError] = useState("");
-   const [isLoading, setLoading] = useState(false);
- 
-   useEffect(() => {
-    const controller = new AbortController();
-
-    setLoading(true);
-    apiClient
-       .get<fetchGamesResponse>("/games", { signal: controller.signal })
-       .then((response) => {
-         setGames(response.data.results);
-          setLoading(false);
-       })
-       .catch((error) => {{ if (error instanceof Error) return;
-        setError(error.message);
-        setLoading(false);}
-
-    return () => controller.abort();     
-       });
-   }, []);
-   return { games, error, isLoading};
-}
+const useGames = () => useData<Game>("/games");
 
 export default useGames;

@@ -1,4 +1,5 @@
 import useData from "./useData";
+import { Genre } from "./useGenres";
 
 
 export interface Platform {
@@ -15,6 +16,10 @@ export interface Game {
   metacritic: number;
 }
 
-const useGames = () => useData<Game>("/games");
+const useGames = (selctedGenre: Genre | null) => useData<Game>("/games", {
+  params: {
+    genres: selctedGenre?.id
+  } 
+}, [selctedGenre?.id]);
 
 export default useGames;

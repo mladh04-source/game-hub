@@ -18,7 +18,7 @@ function App() {
         <NavBar />
       </GridItem>
       <GridItem area="aside" hideBelow="lg" paddingX="10px">
-      <GenresList onSelectGenre={ (genre) => setSelectedGenre(genre) } />
+      <GenresList selectedGenre={selectedGenre} onSelectGenre={ (genre) => setSelectedGenre(genre) } />
       </GridItem>
 
       <GridItem area="main">
